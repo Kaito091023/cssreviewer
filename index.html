@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CSS Reviewer</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1c1917">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CSS Reviewer">
+<style>
+:root{--bg:#fafaf9;--fg:#1c1917;--mu:#78716c;--ln:#e7e5e4;--ac:#1c1917;--ok:#15803d;--no:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121110;--fg:#f5f5f4;--mu:#a8a29e;--ln:#292524;--ac:#f5f5f4;--ok:#4ade80;--no:#f87171}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;background-color:var(--bg)}
+main{max-width:620px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:48px}
+h1{font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin:0}
+.mu{color:var(--mu);font-size:13px}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:999px;padding:2px}
+.seg button{border:0;background:none;color:var(--mu);font:inherit;font-size:13px;padding:4px 14px;border-radius:999px;cursor:pointer}
+.seg button.on{background:var(--ac);color:var(--bg)}
+.meta{display:flex;justify-content:space-between;margin-bottom:12px}
+#q{font-size:22px;line-height:1.45;font-weight:500;margin:0 0 32px;min-height:96px}
+input[type=text]{width:100%;border:0;border-bottom:1px solid var(--fg);background:none;color:var(--fg);font:inherit;font-size:18px;padding:10px 0;outline:none}
+.ch{display:grid;gap:8px}
+.ch button{text-align:left;border:1px solid var(--ln);background:none;color:var(--fg);font:inherit;padding:12px 16px;border-radius:10px;cursor:pointer}
+.ch button:hover:not(:disabled){border-color:var(--fg)}
+.ch button.ok{border-color:var(--ok);color:var(--ok)}.ch button.no{border-color:var(--no);color:var(--no)}
+.ch button.gone{opacity:.25;text-decoration:line-through}
+.row{display:flex;gap:12px;align-items:center;margin-top:24px;flex-wrap:wrap}
+.b{border:1px solid var(--fg);background:var(--fg);color:var(--bg);font:inherit;font-size:14px;padding:8px 20px;border-radius:999px;cursor:pointer}
+.b.g{background:none;color:var(--fg);border-color:var(--ln)}
+.b:disabled{opacity:.3;cursor:default}
+#hint{font-family:ui-monospace,Menlo,monospace;letter-spacing:.15em;margin-top:16px;min-height:24px;color:var(--mu)}
+#fb{margin-top:24px;min-height:48px}
+.ok-t{color:var(--ok)}.no-t{color:var(--no)}
+#rt{margin-top:12px}
+#rp{position:fixed;top:0;bottom:0;right:0;width:min(420px,100%);background:var(--bg);border-left:1px solid var(--ln);transform:translateX(100%);transition:transform .25s ease;z-index:6;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#rp.open{transform:none}
+#rp .h{display:flex;gap:12px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--ln)}
+#rp .h input{flex:1;border:0;border-bottom:1px solid var(--ln);background:none;color:var(--fg);font:inherit;font-size:15px;padding:6px 0;outline:none}
+#rp .h button{border:0;background:none;color:var(--mu);font:inherit;font-size:13px;cursor:pointer}
+#rl{overflow-y:auto;padding:8px 20px 32px;flex:1}
+#rl div{padding:14px 0;border-bottom:1px solid var(--ln);font-size:14px}
+#rl b{display:block;font-weight:600;color:var(--ok);margin-top:4px}
+.seg button{transition:background .25s,color .25s}
+@keyframes sw{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+#q.sw{animation:sw .4s ease}
+#ans.sw>*{animation:sw .4s ease backwards}
+#ans.sw>*:nth-child(2){animation-delay:.06s}#ans.sw>*:nth-child(3){animation-delay:.12s}#ans.sw>*:nth-child(4){animation-delay:.18s}
+:root[data-theme="dark"]{--bg:#121110;--fg:#f5f5f4;--mu:#a8a29e;--ln:#292524;--ac:#f5f5f4;--ok:#4ade80;--no:#f87171}
+body{transition:background .3s,color .3s}
+.bar{height:3px;background:var(--ln);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--ac);transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.ch button{transition:border-color .2s,transform .2s,color .2s}
+.ch button:hover:not(:disabled){transform:translateX(4px)}
+.ch button::before{content:attr(data-n);color:var(--mu);font-size:12px;margin-right:12px}
+.b,.ch button{-webkit-tap-highlight-color:transparent}.b:active:not(:disabled),.ch button:active:not(:disabled){transform:scale(.97)}
+@keyframes shk{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.shk{animation:shk .4s}
+@keyframes pls{50%{transform:scale(1.02)}}
+.pls{animation:pls .3s}
+#cfw{position:fixed;left:50%;top:40%;pointer-events:none;z-index:9}
+.cf{position:absolute;width:7px;height:7px;border-radius:50%;animation:cf .9s ease-out forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y));opacity:0}}
+#rl em{font-style:normal}
+@media(prefers-reduced-motion:reduce){.sw,.sw>*,.shk,.pls,.cf{animation:none!important}}
+</style></head><body><main>
+<header><div><h1>CSS Reviewer</h1><button class="b g" id="rt">Reviewer</button></div>
+<div class="seg" id="mode"><button data-m="easy" class="on">Easy</button><button data-m="med">Medium</button><button data-m="hard">Hard</button></div></header>
+<div class="meta mu"><span id="sc">0 / 0 correct</span><span id="st">Streak 0</span></div>
+<div class="bar"><i id="pb"></i></div>
+<div class="meta mu" style="margin:8px 0 40px"><span id="ms"></span><span id="bs"></span></div>
+<p id="q"></p>
+<div id="ans"></div>
+<div id="hint"></div>
+<div id="fb"></div>
+<div class="row">
+<button class="b g" id="hb">Hint</button>
+<button class="b" id="nx">Skip</button>
+<span class="mu" id="hl"></span>
+</div>
+<div class="row" style="margin-top:56px;border-top:1px solid var(--ln);padding-top:20px"><div class="seg" id="pr"><button data-p="all" class="on">All</button><button data-p="miss">Missed</button></div><button class="b g" id="th">Theme</button><button class="b g" id="rz">Reset progress</button></div>
+<p class="mu" style="font-size:12px;margin-top:20px">Shortcuts: 1–4 answer · Enter next · H hint · Esc close reviewer</p>
+<div id="cfw"></div>
+</main>
+<aside id="rp"><div class="h"><input type="text" id="rs" placeholder="Search questions or answers" autocomplete="off"><button id="rc">Close</button></div><div id="rl"></div></aside>
+<script>
+const RAW=`USB 3.0 Standard A receptacles and plugs are commonly what color?|Blue
+What type of memory is used in a Solid State Drive (SSD) as storage?|Flash memory
+Where is the BIOS originally stored in a standard PC?|Read Only Memory (ROM)
+What is a complete copy of everything stored on a physical optical disc?|ISO image
+What is the minimum hard disk drive capacity requirement for Windows 10?|16 GB for 32-bit OS or 20 GB for 64-bit OS
+Where are Windows device drivers stored?|Registry
+What is the volt rating of the RED wire in a power supply?|+5V
+Which network cable has T568-A on one end and T568-B on the other?|Cross-over
+In Windows 7, a LAN connection with a red cross indicator signifies what?|Problem with the LAN driver
+Which hardware component can connect over a computer network?|Network Interface Card
+Which networking device forwards data packets between computer networks?|Router
+Wi-Fi is a trademarked phrase, which means what?|IEEE.802.11
+What is a collection of devices connected together in one physical location?|Local Area Network (LAN)
+What type of network interconnects multiple local area networks?|Wide Area Network (WAN)
+Which program is used to prevent, detect and remove possible threats to the system?|Anti-virus software
+Which network connects two or more PCs that share resources without a separate server?|Peer to peer network
+What IP address is used by a virtual machine to communicate over the physical network?|Provider address
+Which version protects against unauthorized network access using a set-up password?|WPA2-Personal
+What consists of user matrices and capability tables that govern users’ rights and privileges?|Access control list
+What occurs when an attacker or trusted insider steals data and demands compensation for its return?|Information extortion
+What monitors the initial security accreditation of an information system to track changes?|Continuous Assessment
+Which Windows Server service migrates data to lower cost tape media on file servers?|Remote storage service
+Which application group contains a Client Access point and at least one application-specific resource?|Virtual cluster server
+Which utility tests whether a host is reachable across an IP network?|Ping
+Which key is not appropriate to enter BIOS setup?|F5
+What enables Windows users to correct problems preventing normal booting?|Safe mode
+What starts recovery options by booting into the recovery partition of the main hard drive?|Repair computer
+A single physical hard drive can be divided into multiple ___ hard drives.|Logical
+What are the two interface types between the hard drive and motherboard?|Advanced Technology Attachment (ATA) and Serial Advanced Technology Attachment (SATA)
+What is the spider-like interconnection of information on computers around cyberspace?|World wide web
+Which compound prevents CPU overheating?|Thermal paste
+What is the maximum cable length for USB 2.0?|5 meters
+What software program is stored in a Read Only Memory (ROM)?|Firmware
+A disc image is also known as?|ISO image
+What is the minimum RAM requirement for Windows 10?|1 gigabyte (GB) for 32-bit or 2 GB for 64-bit
+Which Microsoft management console extension manages hardware devices including drivers?|Device Manager
+What is the volt rating of the YELLOW wire in a power supply?|+12V
+A Yost cable, CISCO cable and console cable are also known as?|Roll-over
+In Server 2008, a yellow LAN connection icon signifies what?|No connectivity
+How many lights does the LED in a Network Interface Card (NIC) have?|2
+Port ___ is an NAT application that redirects a communication request from one address and port combination to another.|Forwarding
+What is the wireless alternative to wired connection using radio frequencies between devices and a router?|Wireless Fidelity
+What is a network of interconnected LANs within a limited area, e.g. corporate buildings?|Campus Area Network
+Which term applies to the interconnection of LANs in a city spanning 5 to 50 kilometers?|Metropolitan Area Network
+Who monitors network security, operation and network users?|Network Administrator
+What stores user documents with a large amount of memory and storage space?|File server
+What IP address is used by a virtual machine to communicate over the physical network?|Provider address
+Which version verifies network users through a server, with more complicated setup but additional security?|WPA2-Enterprise
+What identifies the specific process to which a network message is forwarded when it arrives at a server?|Port number
+What is an automated program that executes commands when it receives a specific input?|Bot
+What enables administrators to configure storage thresholds on data stored on server NTFS volumes?|File System Quota
+Which Windows Server feature migrates workloads between a source and target cluster?|Failover
+Which log files record performance statistics of objects and instances in Performance Monitor?|Counter Logs
+Which recovery console command examines the volume for errors and repairs it?|Chkdsk
+A computer system is functional if it is in ___.|Normal booting
+Which Windows update setting downloads and installs the latest version?|Fully automatic
+What is a physically damaged cluster of storage on a hard drive?|Bad sector
+What occurs when two or more devices on a network share the same IP address?|IP address conflict
+Which storage device should be replaced if frequent errors appear while moving files and booting?|Hard disk
+Which recovery console command writes a new master boot record?|fixmbr
+What is the maximum cable length for USB 3.0 using non-twisted pair wire?|3 meters
+M.2 is a form factor for ___.|Storage drive
+Which chip stores the BIOS settings?|Real Time Clock/Non Volatile Random Access memory (RTC/NVRAM) chip
+What substitutes for an actual disc, letting users run software without loading a CD or DVD?|ISO file
+Which Windows edition can restrict other users from accessing certain programs?|Windows Ultimate
+In which folder can the device driver be found?|System32
+What is an ideal voltage range on the hotwires of a Molex connector?|Red = 5V, Yellow = 5 V
+Which Ethernet cable connects computers to hubs and switches?|Straight-thru
+A network interface controller is also known as ___.|LAN Card
+What class of IP address is 192.168.0.1?|Class C
+Which router is designed to operate in the Internet backbone?|Core
+What lets you define a list of devices allowed on a Wi-Fi network?|MAC Address Filtering
+Which network type connects through signals such as infrared?|Wireless Personal Area Network
+What lets users move around a coverage area in line of sight while staying connected?|Wireless Local Area Network
+What is an enterprise-level heterogeneous backup and recovery suite?|NetBackup
+Which server type allows central administration of network users and resources?|Directory server
+What is an information asset suffering damage, unintended modification or disclosure?|Loss
+Which security standard makes router-to-wireless-device connections faster and easier?|WPS
+Which is most efficient in transferring larger files?|File transfer protocol
+Which technique gains unauthorized access by sending messages with a forged source IP address?|Spoofing
+What lets administrators define the file types that can be saved in a Windows volume and folder?|File screening
+Which clustering technology distributes client requests across servers with replicated configurations?|Network Load Balancing
+Which log setting conserves disk space by capping the performance log file size?|Circular logging
+What should be upgraded to receive and transmit strong signals to other computers?|Network card
+Which protocol provides automatic central management of IP address distribution?|Dynamic host control protocol (DHCP)
+Which command-line tool finds the IP address for a host or domain name?|Nslookup
+What is the likely problem if time and date keep resetting even after fixing in BIOS?|CMOS battery failure
+Which tool checks hard drive condition with labels like “Good”, “Caution” or “Bad”?|CrystalDiskInfo
+What is a task to do after planning to fix the network?|Implementing the solution
+What is the process of scanning, identifying, diagnosing and resolving software problems and bugs?|Software troubleshooting
+What is the 24 pin USB connector system with a rotationally symmetrical connector?|Universal Serial Bus (USB) C Thunderbolt
+What facilitates communication between the CPU and other devices in the system?|Chipset
+Which BIOS/UEFI option is used to overclock a computer?|Voltage basic input output system
+What is the minimum capacity of a bootable flash drive for Windows 10?|8GB
+What is the minimum RAM requirement of Server 2012 R2?|512MB
+In Windows 7, where are Windows update and security located?|Settings
+Which voltages does the ATX12V P1 connector provide for the motherboard?|3.3V, 5V, 12V
+What defines structured cabling standards for commercial buildings and campuses?|ANSI/TIA-568
+In networking, ___ refers to pieces of related information transferred through a network.|Connection
+What class of IP address is 172.168.10.1?|Class B
+Which router type connects an internal network to an external network?|Edge
+What is the maximum data transfer rate of a network connection?|Bandwidth
+Which high-speed network of hosts and interconnects uses a variety of technologies/topologies?|Storage area network
+What acts like a border router connecting corporate sites to wired access lines?|Customer premises equipment (CPE)
+What is the process of recognizing a user’s identity?|Authentication
+Which server type occupies a large portion of computing territory between the database server and end user?|Application server
+In security, what is a privilege or assigned permission to use data or resources?|Access
+Which 10-megabit Ethernet media uses broadband coaxial cable with multiple baseband channels up to 3600 meters?|10Base-36
+Which system monitors and controls network traffic based on predetermined security rules?|Firewall
+What term refers to a system being unavailable?|Downtime
+Which command certifies peer name resolution in Active Directory?|NSLOOKUP
+Which Active Directory protocol is used to access data from a database?|Lightweight directory access protocol (LDAP)
+Which displays measures and real-time statistics on system performance?|View current activity
+Which peripheral card has a media access control address?|Network interface card
+Which term describes the main patch panel linking every telecommunication room in a building?|Vertical cross-connect
+What is an enclosed channel that protects and hides cables and wires?|Raceway
+What material slides on before crimping a patch cable to reduce strain?|Boot
+Which test verifies a device by sending and receiving data on the same port?|Loopback test
+Which tool monitors and intercepts traffic over a computer network?|Packet analyzer
+What is the resistance reading of an open wire?|Infinite ohms
+Which serial bus interface standard is also known as IEEE 1394?|Firewire
+Which microchip manages data communication between a CPU and a motherboard?|Input/output controller hub
+Which UEFI/BIOS setup option allows security tasks such as locating the device?|LoJack
+Which text-based command creates a bootable flash drive?|Diskpart
+What is the minimum RAM requirement of Server 2008 R2?|512MB
+In Windows 7, what indicates that a video driver has not been installed?|Only standard video is displayed
+What does a volt meter read on a shorted diode?|Zero volt
+What is the process of joining two cable ends together?|Cable splicing
+Which hardware device connects serial devices across a network?|Terminal server
+What class of IP address is 10.10.10.1?|Class A
+How many devices can connect to a wireless router?|250
+Which device bridges wireless clients and a wired network?|Access point
+What logical subnetwork groups devices from the same network switch?|Virtual local area network
+What is the time lapse between data sent and received?|Latency
+What means pushing a component to its limits and extremes?|Stress test
+Which server lets many users exchange information near instantaneously (formerly IRC servers)?|Real-time communication server
+What ensures information and programs change only in a specified, authorized manner?|Integrity
+Which command-line utility displays TCP connections and routing tables?|Netstat
+Which set of rules describes how software and hardware interact within a network?|Communications protocol
+Which attack uses viruses, worms, Trojan horses and active web scripts to destroy or steal information?|Malicious code
+Which rules transfer text, images, sound and video files on the World Wide Web?|Hypertext transfer protocol (HTTP)
+What is the traditional method of accessing server data using SMB over TCP/IP?|Windows folder sharing
+Which two command-line utilities export and import Active Directory object information?|Ldifde.exe and csvde.exe
+Which node allows data to flow from one discrete network to another?|Gateway
+What electrical quantity is measured in continuity testing of twisted pair cable?|Resistance
+Which backup type uses on-site drives, discs and flash drives?|Local backup
+Which Windows recovery tool fixes problems that repeatedly prevent booting?|Startup repair
+What is used to run commands for troubleshooting an unbootable operating system?|Windows recovery environment
+Which component needs to be discharged before replacing parts?|Capacitor
+What is the most current wireless networking standard that works with older standards?|802.11n`;
+const D=RAW.split("\n").map((l,id)=>{const[i,a]=l.split("|");return{q:i,a,id}});
+const $=id=>document.getElementById(id);
+let P={m:{},x:{},best:0},pm="all",rzc=0,med=false;
+const DIS=`Black|White|Red
+Magnetic platters|Optical discs|Volatile DRAM
+Random Access Memory (RAM)|Hard disk drive|Cache memory
+Disc burner|Virtual hard disk (VHD)|Boot sector
+8 GB for 32-bit OS or 16 GB for 64-bit OS|32 GB for 32-bit OS or 64 GB for 64-bit OS|10 GB for 32-bit OS or 12 GB for 64-bit OS
+BIOS|CMOS|Task Manager
++3.3V|+12V|-12V
+Straight-thru|Roll-over|Coaxial
+Connected with limited access|Wi-Fi is disabled|Firewall is blocking traffic
+Sound card|Graphics card|Optical drive
+Switch|Hub|Repeater
+IEEE.802.3|IEEE.802.5|IEEE.1394
+Wide Area Network (WAN)|Metropolitan Area Network (MAN)|Personal Area Network (PAN)
+Local Area Network (LAN)|Personal Area Network (PAN)|Campus Area Network
+Spyware|Malware|Backup software
+Client-server network|Virtual private network|Storage area network
+Customer address|Physical address|Loopback address
+WPA2-Enterprise|WEP|Open authentication
+Firewall rule|Password policy|Audit log
+Phishing|Sabotage|Identity theft
+Penetration testing|Risk transfer|Incident response
+Volume shadow copy|Disk quota service|DFS Replication
+Physical cluster node|Quorum disk|Cluster shared volume
+Tracert|Ipconfig|Netstat
+F2|Del|F10
+Hibernate|Sleep mode|Task Manager
+Safe mode|Last known good|Normal startup
+Physical|Optical|External
+IDE and SCSI|USB and Thunderbolt|PCI and AGP
+Intranet|Local area network|Extranet
+Isopropyl alcohol|Coolant fluid|Lubricant oil
+3 meters|10 meters|1 meter
+Software driver|Operating system|Application software
+Disk partition|Boot loader|Virtual machine
+512 MB for 32-bit or 1 GB for 64-bit|2 GB for 32-bit or 4 GB for 64-bit|4 GB for 32-bit or 8 GB for 64-bit
+Task Manager|Disk Management|Event Viewer
++5V|+3.3V|-12V
+Straight-thru|Cross-over|Fiber optic
+Limited connectivity|Cable unplugged|Full connectivity
+1|3|4
+Triggering|Mirroring|Tunneling
+Ethernet|Bluetooth|Infrared
+Metropolitan Area Network|Wide Area Network|Personal Area Network
+Campus Area Network|Local Area Network|Wide Area Network
+Network Technician|Database Administrator|System Analyst
+Print server|Mail server|Proxy server
+Customer address|Gateway address|Broadcast address
+WPA2-Personal|WEP|WPS
+IP address|MAC address|Subnet mask
+Worm|Trojan|Macro
+File Screening|Remote Storage|Storage Reports
+Quorum|Heartbeat|Replication
+Trace Logs|Alert Logs|Event Logs
+Fixboot|Fixmbr|Diskpart
+Safe mode|Recovery mode|Boot error
+Download only|Notify only|Manual
+Lost cluster|Cross-linked file|Fragmented file
+DNS conflict|MAC address conflict|Subnet conflict
+Power supply|RAM|Network card
+fixboot|chkdsk|bootcfg
+5 meters|10 meters|1 meter
+Network card|Memory module|Power supply
+Video RAM chip|Sound chip|Chipset
+Disk partition|Virtual hard disk|System restore point
+Windows Home Basic|Windows Starter|Windows Home Premium
+Program Files|Users|Boot
+Red = 12V, Yellow = 3.3V|Red = 3.3V, Yellow = 5V|Red = 12V, Yellow = 5V
+Cross-over|Roll-over|Coaxial
+Sound card|Video card|Memory card
+Class A|Class B|Class D
+Edge|Access|Distribution
+Port forwarding|MAC cloning|SSID hiding
+Wireless Local Area Network|Wireless Wide Area Network|Wireless Metropolitan Area Network
+Wireless Personal Area Network|Wireless Wide Area Network|Campus Area Network
+Acronis|Ghost|Windows Backup
+Mail server|Proxy server|Print server
+Interception|Fabrication|Modification
+WEP|WPA|MAC filtering
+Simple mail transfer protocol|Telnet|Simple Network Management Protocol
+Sniffing|Phishing|Tailgating
+File System Quota|Storage Reports|Disk Cleanup
+Failover clustering|Distributed File System|Hyper-V replica
+Linear logging|Continuous logging|Incremental logging
+Antenna cable|Hub|Patch panel
+Domain name system (DNS)|File transfer protocol (FTP)|Simple network management protocol (SNMP)
+Ipconfig|Tracert|Netstat
+Hard drive failure|Faulty RAM|Loose power cable
+CCleaner|Task Manager|Disk Defragmenter
+Testing the solution|Documenting findings|Identifying the problem
+Hardware troubleshooting|Network troubleshooting|Disk partitioning
+USB Type-A|Micro USB|Mini USB
+Power supply|BIOS chip|Cache memory
+Virtual memory|Secure boot|Fast boot
+4GB|16GB|2GB
+1GB|2GB|4GB
+Control Panel|Task Manager|Device Manager
+5V and 12V only|3.3V and 5V only|-12V and +12V
+IEEE 802.11|ISO 9001|RFC 791
+Protocol|Topology|Bandwidth
+Class A|Class C|Class D
+Core|Access|Distribution
+Latency|Jitter|Frequency
+Local area network|Wide area network|Virtual private network
+Core router|Edge switch|Network hub
+Authorization|Accounting|Encryption
+Database server|File server|Web server
+Authentication|Integrity|Encryption
+10Base-T|10Base-2|10Base-5
+Antivirus|Proxy server|Router
+Latency|Uptime|Bandwidth
+Ipconfig|Ping|Tracert
+Simple mail transfer protocol (SMTP)|Dynamic host configuration protocol (DHCP)|Simple network management protocol (SNMP)
+View log files|Create alert|Add counters
+Sound card|Video card|Memory card
+Horizontal cross-connect|Work area outlet|Patch cord
+Patch panel|Punch-down block|Wall jack
+Connector|Jacket|Crimper
+Continuity test|Ping test|Wiremap test
+Port scanner|Cable tester|Multimeter
+Zero ohms|Fifty ohms|One ohm
+USB|Thunderbolt|HDMI
+Graphics processing unit|Central processing unit|Real time clock
+Secure Boot|Fast Boot|TPM
+Format|Chkdsk|Sfc
+1GB|2GB|4GB
+Video driver is installed|Network adapter is missing|Screen resolution is maximum
+Infinite volts|Maximum supply voltage|Twelve volts
+Cable crimping|Cable stripping|Cable testing
+Print server|Proxy server|Web server
+Class B|Class C|Class D
+50|100|500
+Repeater|Hub|Modem
+Wide area network|Storage area network|Virtual private network
+Bandwidth|Throughput|Jitter
+Benchmark|Diagnostic scan|Performance tuning
+Mail server|Proxy server|File server
+Confidentiality|Availability|Authentication
+Ipconfig|Nslookup|Tracert
+Network topology|Operating system|Device driver
+Phishing|Social engineering|Denial of service
+File transfer protocol (FTP)|Simple mail transfer protocol (SMTP)|Telnet
+Network attached storage|Remote desktop|File transfer protocol
+Dsadd.exe and dsquery.exe|Ping.exe and tracert.exe|Gpupdate.exe and gpresult.exe
+Repeater|Switch|Bridge
+Voltage|Capacitance|Frequency
+Cloud backup|Offsite backup|Remote backup
+System restore|Safe mode|Disk cleanup
+Task Manager|Command prompt|Device Manager
+Resistor|Transistor|Diode
+802.11a|802.11b|802.11g`.split("\n").map(l=>l.split("|"));
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9.+ ]/g," ").replace(/\s+/g," ").trim();
+const lev=(a,b)=>{const d=Array.from({length:a.length+1},(_,i)=>[i]);for(let j=1;j<=b.length;j++)d[0][j]=j;for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]==b[j-1]?0:1));return d[a.length][b.length]};
+function variants(a){const v=[a],m=a.match(/\((.+?)\)/);if(m){v.push(a.replace(/\(.+?\)/,""),m[1])}return v.map(norm)}
+function check(u,a){u=norm(u);if(!u)return false;return variants(a).some(v=>u==v||(v.length>4&&lev(u,v)<=1)||(u.length>=4&&v.includes(u)&&u.length>=v.length*.6))}
+let mode="easy",deck=[],cur,right=0,total=0,streak=0,done=false,hintQ=0,gone=[];
+const MAX=5,WIN=30*60*1000;
+let hs={used:0,reset:0};
+try{const s=JSON.parse(localStorage.getItem("hints"));if(s)hs=s}catch(e){}
+const save=()=>{try{localStorage.setItem("hints",JSON.stringify(hs))}catch(e){}};
+function tick(){if(hs.used&&Date.now()>=hs.reset){hs={used:0,reset:0};save()}
+const left=MAX-hs.used;$("hb").disabled=done||left<=0;
+$("hl").textContent=left+" of "+MAX+" hints"+(hs.used?" · resets in "+fmt(hs.reset-Date.now()):"")}
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")};
+setInterval(tick,1000);
+function next(){if(!deck.length)deck=pool().sort(()=>Math.random()-.5);
+cur=D[deck.pop()];done=false;hintQ=0;gone=[];$("hint").textContent="";$("fb").innerHTML="";$("nx").textContent="Skip";$("q").textContent=cur.q;
+const A=$("ans");A.innerHTML="";
+if(mode=="easy"){const w=(med?DIS[cur.id]:[...new Set(D.map(x=>x.a).filter(x=>x!=cur.a))].sort(()=>Math.random()-.5)).slice(0,3);
+const o=[cur.a,...w].sort(()=>Math.random()-.5);A.className="ch";
+o.forEach((t,n)=>{const b=document.createElement("button");b.dataset.n=n+1;b.textContent=t;b.onclick=()=>finish(t==cur.a,b);A.appendChild(b)})}
+else{A.className="";A.innerHTML='<input type="text" id="in" placeholder="Type your answer" autocomplete="off" autocapitalize="off" spellcheck="false">';
+$("in").addEventListener("keydown",e=>{if(e.key=="Enter")done?next():finish(check($("in").value,cur.a))});$("in").focus()}
+anim();tick()}
+function finish(ok,btn){if(done)return;done=true;total++;
+if(ok){right++;streak++;P.m[cur.id]=1;delete P.x[cur.id]}else{streak=0;P.x[cur.id]=1;delete P.m[cur.id]}
+P.best=Math.max(P.best,streak);sp();fx(ok);
+if(mode=="easy"){[...$("ans").children].forEach(b=>{b.disabled=true;if(b.textContent==cur.a)b.classList.add("ok");else if(b==btn)b.classList.add("no")})}
+else $("in").disabled=true;
+$("fb").innerHTML=ok?'<span class="ok-t">Correct.</span>':'<span class="no-t">Not quite.</span> <span class="mu">Answer:</span> '+cur.a;
+$("nx").textContent="Next";$("sc").textContent=right+" / "+total+" correct";$("st").textContent="Streak "+streak;tick()}
+$("nx").onclick=()=>{if(!done&&total>=0&&cur){if(!done){streak=0;$("st").textContent="Streak 0"}}next()};
+$("hb").onclick=()=>{if(done||hs.used>=MAX)return;if(!hs.used)hs.reset=Date.now()+WIN;hs.used++;save();hintQ++;
+if(mode=="easy"){const c=[...$("ans").children].filter(b=>b.textContent!=cur.a&&!b.classList.contains("gone"));
+if(c.length>1)c[Math.floor(Math.random()*c.length)].classList.add("gone");$("hint").textContent="Removed a wrong choice."}
+else{let n=hintQ;$("hint").textContent=cur.a.replace(/[A-Za-z0-9]/g,ch=>n-->0?ch:"_");
+$("hint").textContent=[...cur.a].map((ch,i)=>/[A-Za-z0-9]/.test(ch)?(i<hintQ?ch:"_"):ch).join("")}
+tick()};
+document.querySelectorAll("#mode button").forEach(b=>b.onclick=()=>{mode=b.dataset.m=="hard"?"hard":"easy";med=b.dataset.m=="med";document.querySelectorAll("#mode button").forEach(x=>x.classList.toggle("on",x==b));right=total=streak=0;$("sc").textContent="0 / 0 correct";$("st").textContent="Streak 0";next();["q","ans"].forEach(i=>{const e=$(i);e.classList.remove("sw");void e.offsetWidth;e.classList.add("sw")})});
+function rr(f){f=norm(f||"");$("rl").innerHTML=D.map((x,i)=>({x,i})).filter(o=>!f||norm(o.x.q+" "+o.x.a).includes(f)).map(o=>'<div><span class="mu">'+(o.i+1)+'.</span> '+(P.m[o.i]?'<em class="ok-t">✓</em> ':P.x[o.i]?'<em class="no-t">✗</em> ':'')+o.x.q+'<b>'+o.x.a+'</b></div>').join("")||'<div class="mu">No matches.</div>'}
+rr();
+$("rt").onclick=()=>{rr($("rs").value);$("rp").classList.add("open")};
+$("rc").onclick=()=>$("rp").classList.remove("open");
+$("rs").oninput=e=>rr(e.target.value);
+try{const s=JSON.parse(localStorage.getItem("prog"));if(s&&s.m)P=s}catch(e){}
+function ui(){const m=Object.keys(P.m).length;$("pb").style.width=m/D.length*100+"%";$("ms").textContent=m+" / "+D.length+" mastered · "+Object.keys(P.x).length+" to retry";$("bs").textContent="Best streak "+P.best}
+function sp(){try{localStorage.setItem("prog",JSON.stringify(P))}catch(e){}ui()}
+function pool(){if(pm=="miss"){const k=Object.keys(P.x).map(Number);if(k.length)return k;pm="all";document.querySelectorAll("#pr button").forEach(x=>x.classList.toggle("on",x.dataset.p=="all"))}return[...D.keys()]}
+const anim=()=>["q","ans"].forEach(i=>{const e=$(i);e.classList.remove("sw");void e.offsetWidth;e.classList.add("sw")});
+function fx(ok){const a=$("ans");a.classList.remove("shk","pls");void a.offsetWidth;a.classList.add(ok?"pls":"shk");if(ok&&streak%5==0)for(let i=0;i<28;i++){const p=document.createElement("i"),g=Math.random()*6.28,d=80+Math.random()*140;p.className="cf";p.style.cssText="--x:"+Math.cos(g)*d+"px;--y:"+(Math.sin(g)*d-60)+"px;background:hsl("+Math.random()*360+" 70% 60%)";$("cfw").appendChild(p);setTimeout(()=>p.remove(),1000)}}
+document.querySelectorAll("#pr button").forEach(b=>b.onclick=()=>{const v=b.dataset.p;if(v=="miss"&&!Object.keys(P.x).length){$("hl").textContent="Nothing missed yet";return}pm=v;document.querySelectorAll("#pr button").forEach(x=>x.classList.toggle("on",x==b));deck=[];next()});
+$("th").onclick=()=>{const r=document.documentElement,d=(r.dataset.theme||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"))=="dark";r.dataset.theme=d?"light":"dark"};
+$("rz").onclick=()=>{if(!rzc){rzc=1;$("rz").textContent="Tap again to confirm";setTimeout(()=>{rzc=0;$("rz").textContent="Reset progress"},3000)}else{rzc=0;P={m:{},x:{},best:0};sp();$("rz").textContent="Reset progress";rr($("rs").value)}};
+document.addEventListener("keydown",e=>{if(e.key=="Escape")$("rp").classList.remove("open");if(e.target.id=="rs"||e.metaKey||e.ctrlKey)return;
+if(mode=="easy"&&!done&&/^[1-4]$/.test(e.key)){const b=$("ans").children[e.key-1];if(b&&!b.classList.contains("gone"))b.click()}
+else if(e.key=="Enter"&&done&&mode=="easy")next();
+else if(e.target.tagName!="INPUT"&&e.key.toLowerCase()=="h")$("hb").click()});
+ui();next();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script></body></html>
